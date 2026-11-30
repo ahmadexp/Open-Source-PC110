@@ -1,0 +1,92 @@
+(footprint "TSOT-23"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 2.55 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "09357fce-a79c-4a2b-8b99-ae118998a128")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "TSOT-23"
+		(at -0.15 4 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "00931923-9070-4c25-af85-4b69f3bf9bbd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "768ec032-0a27-4baf-a21c-679504dfadaa")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "49e9b1da-0a34-49c7-9d48-d6e7276c2676")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_text user "${REFERENCE}"
+		(at -0.05 5.25 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "91b89e21-57d4-4556-ad3c-aedba003d591")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -0.65 0.9)
+		(size 0.7 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "67b87ff1-fa0b-4df8-bad8-f789e1e1e72e")
+	)
+	(pad "2" smd rect
+		(at 0.65 0.9)
+		(size 0.7 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "f058bfe3-0fdb-400a-99df-c82aa8cebd0a")
+	)
+	(pad "3" smd rect
+		(at 0 -1)
+		(size 0.7 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "1c379986-6885-4a9b-8201-69bfc3b160da")
+	)
+	(embedded_fonts no)
+)
