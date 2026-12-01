@@ -104,6 +104,7 @@ and the [Android 1.1.6 corresponding source](https://github.com/ahmadexp/PC110_M
 | Explore the custom chips and ROMs | [Components](Components/) and [Flash / ROM dumps](Components/Flash/) |
 | Work on emulation or system software | [Discovery notes](Discovery/), [PS2 tools](Software/), and [PC110 emulators & FPGA cores](#pc110-emulators--fpga-cores) |
 | Build a modernized PC110 variant | [Mods](Mods/) including ITX boards, CPU upgrade work, RAM expansion, and TFT replacement |
+| Find related community projects | [Squadtak: BIOS, emulation, mechanical models, and peripherals](#community-resources) |
 
 ## Repository map
 
@@ -464,6 +465,41 @@ Prebuilt agents and source: [`Software/COMrade/`](Software/COMrade/) · upstream
 **[yyzkevin/COMrade](https://github.com/yyzkevin/COMrade)**
 
 ---
+
+## Community resources
+
+### Squadtak: PC110 hardware, firmware, and software
+
+**[Squadtak's GitHub profile](https://github.com/squadtak)** brings together related
+PC110 projects spanning BIOS research, emulation, mechanical reconstruction, and
+peripheral development. The following guide describes the upstream files and
+notes reviewed on November 30, 2026.
+
+| Resource | What it contains and when it is useful |
+| --- | --- |
+| [PC110 BIOS patches](https://github.com/squadtak/pc110biospatch) | Python patchers for the 32 MB memory hang, LBA28 disk access, and additional `PS2.EXE` settings in Easy-Setup. The `pc110_32mbpostpatch.py` variant documents RAM-bank sizing, the C&T 65535 framebuffer overlap, detection of an ADDHI hardware modification, and on-screen POST codes. Useful for comparing BIOS fixes and understanding memory-map constraints. Upstream marks PCMCIA ATA support for the LBA patch as untested and the Easy-Setup menu work as incomplete. |
+| [PC110 BIOS flasher](https://github.com/squadtak/pc110biosflasher) | Assembly source for `XFLASH.COM`, targeting the 256 KB Intel E28F002BX-T flash. The source describes comparing blocks, writing changed blocks including the boot block, verifying writes, and checking the PC110's flash-write lock. Useful for studying the original machine's firmware-update path; the repository's usage documentation is minimal. |
+| [PC110 emulator](https://github.com/squadtak/pc110emu) | An 86Box-based PC110 emulator fork. The source includes PC110 machine, MCU, and modem implementations, SCAMP chipset code, C&T 65535 video, and a Qt PC110 control panel. Useful for emulator development and comparing hardware models. Its README largely retains the general 86Box documentation, so check the fork's current code and issues for PC110-specific behavior. |
+| [PC110 mechanical designs](https://github.com/squadtak/pc110mech) | A PC110 STEP model and connector/package reconstruction work: Molex 52960 on the replicator side, Molex 53711 on the PC110 side, redesigned versions using Hirose FX6 connectors, the Hosiden TCX5108-0111177 connector, and Ricoh PBGA-256/PBGA-169 packages. Useful for enclosure, docking, connector-replacement, and PCB-model research. Upstream explicitly labels all designs as untested/unchecked and the PC110 model as work in progress. |
+| [PC110 hardware/software notes](https://gist.github.com/squadtak/e1ccc459e53275c5761e683f25b99298) | Short Japanese-language notes on the BIOS ROM write gate, recording the Ctrl+F boot combination and the diskette boot-sector marker at offset `0x0A`. Useful alongside the flasher source when researching the firmware-update mechanism. |
+| [Open-Source-PC110 fork](https://github.com/squadtak/Open-Source-PC110) | Squadtak's fork of this hardware reverse-engineering project, providing another entry point into their work on the shared schematics and technical documentation. |
+
+Related peripheral and operating-system projects:
+
+- **[OXCFU950 dual USB-A CompactFlash card](https://github.com/squadtak/oxcfu950dualusba):**
+  KiCad schematic, PCB, and project files for an Oxford Semiconductor OXCFU950
+  CF card with two USB-A ports. Relevant to peripheral-expansion research; the
+  repository currently has no README documenting PC110 compatibility or test results.
+- **[Windows 95 HID driver](https://github.com/squadtak/w95hid):** USB Human
+  Interface Class driver work for Windows 95 OSR2.x, with keyboard support,
+  mouse support, and experimental generic HID support. Upstream documents
+  mouse-wheel/multiple-endpoint limitations and VirtualBox keyboard issues;
+  generic HID devices such as gamepads are untested. The documented build uses
+  MSVC 5.0 and the Windows 98 DDK. Useful for legacy USB-input experiments,
+  with compatibility dependent on the USB controller and driver stack.
+
+These projects are maintained independently. Follow each repository's current
+instructions, validation notes, and license when using its code or designs.
 
 ## License
 
